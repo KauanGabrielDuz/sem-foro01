@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Semáforo Interativo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <h1 class="titulo">Semáforo Interativo</h1>
+
+    <section class="semaforo" aria-label="Semáforo">
+      <div id="vermelho" class="luz vermelho" role="img" aria-label="Luz vermelha"></div>
+      <div id="amarelo" class="luz amarelo" role="img" aria-label="Luz amarela"></div>
+      <div id="verde" class="luz verde" role="img" aria-label="Luz verde"></div>
+    </section>
+
+    <!-- Imagem do jumpscare (fica oculta até o evento) -->
+<img id="jumpscare" src="jumpscare1.jpg" alt="Jumpscare assustador"
+     class="jumpscare oculto" aria-hidden="true">
+
+     <audio id="audioJumpscare" src="jumpscare.mp3" preload="auto"></audio>
+
+
+    <section class="controls">
+      <div class="botoes" role="group" aria-label="Controles do semáforo">
+        <button id="iniciar" aria-label="Iniciar sequência">Iniciar</button>
+        <button id="parar" aria-label="Parar sequência">Parar</button>
+        <button id="btnVermelho" aria-label="Acender vermelho manualmente">Vermelho</button>
+        <button id="btnAmarelo" aria-label="Acender amarelo manualmente">Amarelo</button>
+        <button id="btnVerde" aria-label="Acender verde manualmente">Verde</button>
+      </div>
+
+      <div class="velocidade">
+        <label for="rangeVel" class="label-range">Velocidade (ms):</label>
+        <input id="rangeVel" type="range" min="500" max="3000" step="100" value="1000" aria-label="Ajustar intervalo em milissegundos">
+        <output id="valorVel" for="rangeVel">1000 ms</output>
+      </div>
+
+      <p id="status" class="status" aria-live="polite">Sequência pausada</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
